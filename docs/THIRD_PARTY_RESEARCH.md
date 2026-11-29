@@ -161,3 +161,30 @@ No se importó código ni assets. En Cornucobia, aunque el código principal dec
 - [Kazox61/GodotMobileControls](https://github.com/Kazox61/GodotMobileControls): metadatos y README/licencia no bastaron para confirmar derechos ni compatibilidad. No reutilizar.
 
 Decisión: el joystick de JoenTNT es el único candidato que merece una prueba aislada después de cerrar la CI actual; todavía no se incorpora ni se reemplaza la entrada existente. La UI de pausa, equipaciones y ajustes se seguirá desarrollando de forma nativa, respetando el renderer GL Compatibility, Godot 4.4.1, Android ARM64 y modo offline.
+
+
+## Investigación pública continua — 29-11-2026
+
+Se volvieron a buscar alternativas públicas enfocadas en fútbol 3D, simulación 11v11, IA, física y compatibilidad Godot.
+
+| Repositorio | Hallazgos observables | Licencia verificada | Decisión |
+|---|---|---|---|
+| [aliyavuzz/Godotball](https://github.com/aliyavuzz/Godotball) | Port a Godot 4.4.1; física propia del balón, Jolt, árbitro y 22 jugadores con IA básica. Usa GDExtension C++17 y SCons. | No se encontró LICENSE en la raíz revisada. | Comparar arquitectura y casos de prueba; no copiar ni enlazar como dependencia hasta verificar licencia y costes de build Android. |
+| [namelesssyf/soccer-box-game](https://github.com/namelesssyf/soccer-box-game) | Godot 4.7.1; física rígida, tackles, portero IA, telemetría y partidos locales/online; 3 jugadores de campo más portero por equipo. | No se encontró licencia raíz aplicable al juego en la revisión. | Referencia de física, telemetría y pruebas; no reutilizar código/assets y no sustituir el 11v11 por su formato arcade. |
+| [DillonHepler/FootballRematch](https://github.com/DillonHepler/FootballRematch) | Prototipo 3D de primera persona en Godot 4.6, modelos procedurales y estadio sin dependencias artísticas externas declaradas. | No se encontró LICENSE en la raíz revisada. | Solo inspiración para prototipado procedural; no copiar código hasta licencia explícita y no adoptar la cámara primera persona como única cámara. |
+| [ogulcanunverenpt-star/purpleshoe](https://github.com/ogulcanunverenpt-star/purpleshoe) | Godot 3D con partidos 11 contra 11, compañeros y rivales IA, regates, pases, tiros, entradas y reinicios; también integra lobby y red. | No se encontró LICENSE en la raíz revisada. | Comparar cobertura funcional y flujo de reinicios; no reutilizar código/assets sin licencia y aislar los componentes online del requisito offline. |
+| [erengaygusuz/fotbiler-football](https://github.com/erengaygusuz/fotbiler-football) | Motor 3D de 22 jugadores, IA táctica, árbitro, fuera de juego, faltas, balón, repeticiones y estadísticas; stack C++/CMake distinto. | Apache-2.0 verificada en LICENSE. | Fuente de ideas para matriz de pruebas y sistemas del partido; no importar el motor C++ en el proyecto Godot 4.4.1 sin una evaluación separada de Android. |
+| [awest813/League-Soccer](https://github.com/awest813/League-Soccer) | Motor de partido 3D, 22 jugadores, IA táctica, árbitro y simulación completa. | Apache-2.0 verificada en LICENSE. | Referencia para diseñar reglas, eventos y pruebas de aceptación; no convertirlo en dependencia del APK. |
+
+### Reglas permanentes de investigación y reutilización
+
+1. Antes de cada subsistema nuevo o refactor importante, buscar al menos dos alternativas públicas relevantes.
+2. Registrar URL, motor/versión, licencia en el commit revisado, utilidad, limitaciones y decisión.
+3. No copiar código, modelos, animaciones, audio, imágenes ni bases de datos sin licencia compatible y atribución verificadas.
+4. Priorizar Godot 4.4.1, GDScript, GL Compatibility, Android ARM64 y juego amistoso offline.
+5. Separar las ideas de arquitectura del código reutilizable: una función descrita en otro juego no demuestra que su implementación sea portable.
+6. Mantener una prueba automatizada para cada corrección de gameplay y exigir CI antes de declarar el sistema validado.
+
+### Cambio de código iniciado en esta revisión
+
+El módulo `Nova3DAnimation` ahora limpia la condición de la animación anterior antes de activar la nueva, evitando que las condiciones booleanas de `AnimationTree` se acumulen durante las transiciones. Se añadió `tests/test_nova_3d_animation.gd` para validar estado inicial, transiciones, duplicados, estados desconocidos y retorno a reposo. La prueba se incorpora al workflow Android; el resultado de CI y la validación visual en un rig real siguen pendientes.
