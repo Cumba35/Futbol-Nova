@@ -84,3 +84,8 @@ Se identificó [Footballer de Vinish.dev](https://vinish.dev/free-3d-models/athl
 ## CI y atribución glTF — 29-11-2026
 
 Run #399 (`46297054985`) terminó **success**: pruebas host C++, integración estática, Java unit tests, APK Android ARM64, verificación de la biblioteca nativa y subida del artefacto. Después se añadió captura de `asset.copyright` y `asset.generator` del glTF para conservar la atribución de cada modelo. Run #406 (`46297278655`) ya pasó las pruebas host y estaba construyendo la APK.
+
+
+### Atribución preparada para el modelo candidato
+
+La guía canónica registra el modelo Footballer de Vinish.dev (17 huesos, 1.80 m, Idle/Walk/Run), CC BY 4.0. Crédito obligatorio: `"Footballer" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0`. El binario no está todavía en assets y no se afirma que los jugadores humanos estén activos.
