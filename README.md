@@ -17,7 +17,7 @@ El desarrollo se administra mediante **ChatGPT y GitHub**. No es necesario insta
 
 **Aviso de continuidad:** este repositorio conserva la distribución histórica de Fútbol Nova basada en Godot 4.4.1. El motor oficial más reciente se desarrolla en [Nova-Nexus-C35/Futbol-Nova](https://github.com/Nova-Nexus-C35/Futbol-Nova), rama `work/futbol-nova-completion-audit-2026-11-27`, mediante Android nativo (Java 17 + C++17 + OpenGL ES 3.0). No se deben mezclar ni fusionar automáticamente los archivos de Godot con el runtime nativo.
 
-La iteración del 29-11-2026 añadió poses procedurales por jugador para pases, tiros, regates y estiradas de portero, con política C++ independiente y prueba host. La pose de tackle está definida y probada, pero todavía no está conectada a una resolución real de entradas. Continúan pendientes el modelo humano GLB skinned, skinning, clips deportivos importados y prueba visual en teléfono.
+La iteración del 29-11-2026 añadió poses procedurales por jugador para pases, tiros, regates y estiradas de portero, con política C++ independiente y prueba host. La pose de tackle está definida y probada, pero todavía no está conectada a una resolución real de entradas. El runtime canónico ya contiene importación glTF esquelética, muestreo de clips y ruta de skinning GLES 3.0 opcional; falta añadir el modelo humano GLB real con licencia comprobada, materiales PBR y validación visual en teléfono.
 
 La documentación de sincronización y estado se conserva en [docs/NATIVE_RUNTIME_CANONICAL_STATUS_2026-11-29.md](docs/NATIVE_RUNTIME_CANONICAL_STATUS_2026-11-29.md). La rama Godot de este repositorio se mantiene como historial/legado, sin borrar ni sobrescribir su contenido.
 
