@@ -74,3 +74,8 @@ La ejecución CI que probó la primera revisión del cargador detectó y permiti
 La compilación run #372 encontró un duplicado de nombre en el merge de assets: `players/README.md` chocaba con el archivo existente `data/players/README.md`. Se conservó íntegro el texto de la guía y se renombró a `players/NOVA_HUMANOID_MODEL_GUIDE.md`; el test estático apunta ahora a esa ruta. El runtime canónico amplió además el UBO a 128 huesos.
 
 Run #378 incluye la fixture GLB binaria y pasó las pruebas C++ host; aún no había terminado el build Android cuando se registró esta nota. La rama Cumba35 continúa siendo espejo documental del repositorio canónico.
+
+
+## Modelo humano candidato — 29-11-2026
+
+Se identificó [Footballer de Vinish.dev](https://vinish.dev/free-3d-models/athletes), un GLB de 705 KB, 13,880 triángulos, 1.80 m, rig de 17 huesos y clips Idle/Walk/Run bajo CC BY 4.0. Requiere atribución: `"Footballer" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0`. Es la primera opción para probar el importador con un futbolista real, pero el archivo binario aún no se ha añadido al repositorio; se debe inspeccionar antes de empaquetarlo.
