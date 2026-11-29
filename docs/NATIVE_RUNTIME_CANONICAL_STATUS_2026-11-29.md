@@ -44,3 +44,18 @@ El parser cgltf 1.15 ya está integrado como frontera de inspección, pero todav
 ## Regla de licencias
 
 Solo se reutilizarán código y assets con licencia comprobada en el commit y en cada recurso individual. Mantener avisos/atribución y evitar dependencias que comprometan Android ARM64, el funcionamiento offline o la licencia del producto.
+
+
+## Avance sincronizado — importación GLB y skinning GLES (29-11-2026)
+
+El runtime canónico Nova-Nexus-C35/Futbol-Nova, rama `work/futbol-nova-completion-audit-2026-11-27`, commit de referencia `dce6aff841a28e2ae1c657424bdbb2a92792187d` y siguientes iteraciones, ha ampliado el pipeline glTF:
+
+- Extracción de mallas trianguladas, índices, POSITION/NORMAL/UV, JOINTS_0/WEIGHTS_0, huesos e inverse-bind.
+- Muestreo de canales translation/rotation/scale con STEP, LINEAR y CUBICSPLINE.
+- Cálculo jerárquico de matrices de skin y deformación de vértices por CPU.
+- Shader GLES 3.0 con UBO para hasta 64 huesos, VAO/VBO/EBO y selección de clips por estado.
+- JNI recibe el modelo opcional desde Java en `app/src/main/assets/players/nova_humanoid.glb`; si no existe o falla, se conserva el futbolista procedural.
+
+**Límite importante:** no se ha incluido todavía un modelo humano GLB real en assets. Por tanto, la APK continúa mostrando los actores procedurales hasta que se añada un recurso concreto y licenciado. El shader actual aplica color sólido de equipación; materiales PBR/texturas, normales, varios skins y soporte de mallas externas/morph targets siguen pendientes.
+
+La ejecución CI que probó la primera revisión del cargador detectó y permitió corregir la ausencia accidental de `inspectGltfMemory`; la nueva ejecución debe completar todas las pruebas C++ y el build Android antes de dar por estable esta iteración. No hay validación física en teléfono todavía.
