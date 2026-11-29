@@ -79,3 +79,8 @@ Run #378 incluye la fixture GLB binaria y pasó las pruebas C++ host; aún no ha
 ## Modelo humano candidato — 29-11-2026
 
 Se identificó [Footballer de Vinish.dev](https://vinish.dev/free-3d-models/athletes), un GLB de 705 KB, 13,880 triángulos, 1.80 m, rig de 17 huesos y clips Idle/Walk/Run bajo CC BY 4.0. Requiere atribución: `"Footballer" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0`. Es la primera opción para probar el importador con un futbolista real, pero el archivo binario aún no se ha añadido al repositorio; se debe inspeccionar antes de empaquetarlo.
+
+
+## CI y atribución glTF — 29-11-2026
+
+Run #399 (`46297054985`) terminó **success**: pruebas host C++, integración estática, Java unit tests, APK Android ARM64, verificación de la biblioteca nativa y subida del artefacto. Después se añadió captura de `asset.copyright` y `asset.generator` del glTF para conservar la atribución de cada modelo. Run #406 (`46297278655`) ya pasó las pruebas host y estaba construyendo la APK.
