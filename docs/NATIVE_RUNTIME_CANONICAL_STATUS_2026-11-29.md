@@ -59,3 +59,11 @@ El runtime canónico Nova-Nexus-C35/Futbol-Nova, rama `work/futbol-nova-completi
 **Límite importante:** no se ha incluido todavía un modelo humano GLB real en assets. Por tanto, la APK continúa mostrando los actores procedurales hasta que se añada un recurso concreto y licenciado. El shader actual aplica color sólido de equipación; materiales PBR/texturas, normales, varios skins y soporte de mallas externas/morph targets siguen pendientes.
 
 La ejecución CI que probó la primera revisión del cargador detectó y permitió corregir la ausencia accidental de `inspectGltfMemory`; la nueva ejecución debe completar todas las pruebas C++ y el build Android antes de dar por estable esta iteración. No hay validación física en teléfono todavía.
+
+
+## Estado CI más reciente — 29-11-2026
+
+- Run #350 detectó y permitió corregir la pérdida de `inspectGltfMemory` durante la ampliación del parser.
+- Run #364: pruebas C++ host, incluida la carga de una fixture con malla esquelética, pasaron; la integración estática detectó una comprobación textual del fallback que se corrigió en el README del asset.
+- Run #372: nueva ejecución de la rama canónica, con shaders GLES y corrección del fallback, estaba pendiente al momento de actualizar esta nota.
+- Esta rama Cumba35 contiene solo la documentación espejo; no tiene el código nativo completo ni una APK propia. La compilación oficial se realiza en Nova-Nexus-C35/Futbol-Nova.
