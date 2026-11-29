@@ -203,7 +203,7 @@ La inspección del controlador 11v11 confirmó que los 21 actores de IA se gener
 ### Cambios aplicados
 
 - Se reemplazó la geometría rígida de los 21 futbolistas IA por una figura humanoide procedural de torso, cabeza, brazos, piernas y botas.
-- Se añadió un ciclo de locomoción con contr balanceo de brazos y piernas, oscilación corporal y mezcla proporcional a la velocidad.
+- Se añadió un ciclo de locomoción con contrabalanceo de brazos y piernas, oscilación corporal y mezcla proporcional a la velocidad.
 - El controlador 11v11 ahora envía velocidad y estado (idle/walk/run/sprint) a la figura y al controlador de estados NOVA.
 - El jugador controlado detecta el AnimationTree de su modelo, enlaza el controlador NOVA y actualiza locomoción; pases y tiros disparan los estados de acción disponibles.
 - Se añadió una prueba headless de cálculo de zancada y mezcla. Esta animación procedural es una mejora visible inicial, no sustituye un rig humanoide esquelético con captura de movimiento ni cubre todavía entradas, cabezazos, caídas, atajadas o celebraciones completas.
