@@ -188,3 +188,24 @@ Se volvieron a buscar alternativas públicas enfocadas en fútbol 3D, simulació
 ### Cambio de código iniciado en esta revisión
 
 El módulo `Nova3DAnimation` ahora limpia la condición de la animación anterior antes de activar la nueva, evitando que las condiciones booleanas de `AnimationTree` se acumulen durante las transiciones. Se añadió `tests/test_nova_3d_animation.gd` para validar estado inicial, transiciones, duplicados, estados desconocidos y retorno a reposo. La prueba se incorpora al workflow Android; el resultado de CI y la validación visual en un rig real siguen pendientes.
+
+
+## Auditoría de animación de futbolistas — 29-11-2026
+
+La inspección del controlador 11v11 confirmó que los 21 actores de IA se generaban únicamente con cápsula, esfera y caja; el módulo NOVA 3D anterior gestionaba estados, pero no movía un esqueleto ni estaba conectado al movimiento real. Por ello, la presencia de estados como `run` o `shot` no equivalía a animación visible.
+
+### Alternativas públicas revisadas
+
+- [godot-ai-animation-toolkit](https://github.com/michaltomczykowski/godot-ai-animation-toolkit): MIT; genera locomoción humanoide y grafos AnimationTree, pero la versión publicada requiere Godot 4.7.2/Godot AI 4.4.2. Se conserva como referencia futura; no instalar en Godot 4.4.1.
+- [gdquest-demos/godot-3d-mannequin](https://github.com/gdquest-demos/godot-3d-mannequin): código MIT y arte CC-BY 4.0; personaje humanoide con animaciones, pero el proyecto base declara compatibilidad antigua (Godot 3.2+). No importar el paquete completo sin retarget y validación.
+- [KinemiQ/free-game-animations](https://github.com/KinemiQ/free-game-animations): animaciones humanoides CC0 en FBX/GLB, 66 huesos; puede servir para una fase posterior de retargeting. Requiere verificar el rig, los clips de fútbol y el tamaño final antes de empaquetar.
+
+### Cambios aplicados
+
+- Se reemplazó la geometría rígida de los 21 futbolistas IA por una figura humanoide procedural de torso, cabeza, brazos, piernas y botas.
+- Se añadió un ciclo de locomoción con contr balanceo de brazos y piernas, oscilación corporal y mezcla proporcional a la velocidad.
+- El controlador 11v11 ahora envía velocidad y estado (idle/walk/run/sprint) a la figura y al controlador de estados NOVA.
+- El jugador controlado detecta el AnimationTree de su modelo, enlaza el controlador NOVA y actualiza locomoción; pases y tiros disparan los estados de acción disponibles.
+- Se añadió una prueba headless de cálculo de zancada y mezcla. Esta animación procedural es una mejora visible inicial, no sustituye un rig humanoide esquelético con captura de movimiento ni cubre todavía entradas, cabezazos, caídas, atajadas o celebraciones completas.
+
+Se mantiene Godot 4.4.1, GDScript, GL Compatibility, Android ARM64 y operación offline. No se importó código ni assets de terceros.
