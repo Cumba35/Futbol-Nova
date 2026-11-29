@@ -67,3 +67,10 @@ La ejecución CI que probó la primera revisión del cargador detectó y permiti
 - Run #364: pruebas C++ host, incluida la carga de una fixture con malla esquelética, pasaron; la integración estática detectó una comprobación textual del fallback que se corrigió en el README del asset.
 - Run #372: nueva ejecución de la rama canónica, con shaders GLES y corrección del fallback, estaba pendiente al momento de actualizar esta nota.
 - Esta rama Cumba35 contiene solo la documentación espejo; no tiene el código nativo completo ni una APK propia. La compilación oficial se realiza en Nova-Nexus-C35/Futbol-Nova.
+
+
+## Corrección de empaquetado Android — 29-11-2026
+
+La compilación run #372 encontró un duplicado de nombre en el merge de assets: `players/README.md` chocaba con el archivo existente `data/players/README.md`. Se conservó íntegro el texto de la guía y se renombró a `players/NOVA_HUMANOID_MODEL_GUIDE.md`; el test estático apunta ahora a esa ruta. El runtime canónico amplió además el UBO a 128 huesos.
+
+Run #378 incluye la fixture GLB binaria y pasó las pruebas C++ host; aún no había terminado el build Android cuando se registró esta nota. La rama Cumba35 continúa siendo espejo documental del repositorio canónico.
