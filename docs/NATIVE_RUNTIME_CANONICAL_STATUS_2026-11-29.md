@@ -122,3 +122,11 @@ La revisión canónica de Nova-Nexus-C35/Futbol-Nova, commit `436a88ce38bb577285
 - Contiene `assets/players/nova_humanoid.glb` (498,212 bytes) y `lib/arm64-v8a/libfutbolnova.so` (941,936 bytes).
 
 **Pendiente:** instalarla y jugar un amistoso completo en teléfono ARM64. Este build no certifica todavía rendimiento/estabilidad en dispositivo ni finalización de todas las reglas y animaciones avanzadas. Esta rama Cumba35 sigue siendo espejo documental; el código Android nativo canónico permanece en Nova-Nexus-C35.
+
+
+## Revalidación del HEAD documental — run #472
+- Run #472 (`46329332834`) del repositorio canónico: **success** en HEAD `8e69f51ff06e15039726fb91fb335203c540cbcb`.
+- Pasaron nuevamente todas las pruebas C++, parser GLB real, fuera de juego, validación de datos, integración estática, JUnit, build Android, verificación ARM64 y publicación.
+- Artefacto ID `15337487629`, 3,816,381 bytes; expira 2026-12-14.
+- APK: 4,543,360 bytes; SHA-256 `551d52aaeff1b3e23431b6b39089a32f5f18c6c01a71aaa5cf3d250e3cb1c61b`.
+- Incluye el GLB humano CC0 y `lib/arm64-v8a/libfutbolnova.so`.
