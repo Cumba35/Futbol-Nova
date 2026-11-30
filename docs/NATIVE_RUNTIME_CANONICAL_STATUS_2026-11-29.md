@@ -94,3 +94,19 @@ La guía canónica registra el modelo Footballer de Vinish.dev (17 huesos, 1.80 
 ## APK ARM64 verificada — 29-11-2026
 
 Run #406 (`46297278655`) del repositorio canónico terminó **success** en todas las etapas. Artefacto `futbol-nova-native-android-arm64`, ID `15324637448`; APK `app-debug.apk`, 4,332,681 bytes; SHA-256 `516350fdfb34b77d9c62355df48f8dad750d6dbf7909b6aaf58eefe2c1cb51a3`. Se verificó `lib/arm64-v8a/libfutbolnova.so` y la integridad del APK. La APK aún usa jugadores procedurales porque el modelo humano GLB no se ha incorporado.
+
+
+## Sincronización de avances — 30-11-2026
+
+El runtime Android nativo de Nova-Nexus-C35/Futbol-Nova (rama `work/futbol-nova-completion-audit-2026-11-27`) incorporó:
+
+- Modelo humano GLB real `players/nova_humanoid.glb`, tomado de `kendrekaran/striker-3d` commit `57847f87ff3d924712a1bb37df9dae391aedc315`. El README y el archivo `assets/LICENSE-quaternius.txt` del origen identifican Quaternius "Animated Men", CC0 1.0. Se copió solo el binario, no el código del juego externo.
+- GLB con 31 articulaciones, 9 materiales y 11 clips. El renderer aplica la paleta de equipo a camiseta, panel, pantalón y medias; conserva los colores base de piel, cabello, ojos y calzado. PBR/texturas pendientes.
+- Prueba host ampliada para cargar el GLB real mediante el parser de producción y verificar skin, geometría, materiales y clips Idle/Walk/Run.
+- Fuera de juego evaluado en el momento del pase; se señala al receptor marcado cuando toca/interviene en el balón, y se cancela si otro jugador interviene primero.
+- Tiro libre indirecto con regla de segundo toque: gol directo = saque de meta; gol en propia puerta = córner.
+- Fallback de animación seguro a Idle/Walk/Run cuando el GLB no incluye clips específicos de fútbol.
+
+**CI de esta revisión:** todavía pendiente al momento de esta sincronización. El último APK verificado (run #412) no contiene el nuevo GLB; no debe distribuirse como la versión actualizada. Sigue pendiente compilar la revisión, instalarla y jugar un amistoso completo en un teléfono Android ARM64.
+
+Este repositorio Cumba35 conserva el árbol Godot histórico y solo refleja el estado mediante documentación; el código Android nativo se mantiene en Nova-Nexus-C35 para no mezclar arquitecturas.
