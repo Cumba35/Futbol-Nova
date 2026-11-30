@@ -110,3 +110,15 @@ El runtime Android nativo de Nova-Nexus-C35/Futbol-Nova (rama `work/futbol-nova-
 **CI de esta revisión:** todavía pendiente al momento de esta sincronización. El último APK verificado (run #412) no contiene el nuevo GLB; no debe distribuirse como la versión actualizada. Sigue pendiente compilar la revisión, instalarla y jugar un amistoso completo en un teléfono Android ARM64.
 
 Este repositorio Cumba35 conserva el árbol Godot histórico y solo refleja el estado mediante documentación; el código Android nativo se mantiene en Nova-Nexus-C35 para no mezclar arquitecturas.
+
+
+## APK con modelo humano verificada — 30-11-2026
+
+La revisión canónica de Nova-Nexus-C35/Futbol-Nova, commit `436a88ce38bb5772857c6007fae3c052430a5148`, terminó **success** en GitHub Actions run #470 (`46329130609`).
+
+- Pasaron todas las pruebas C++ (incluido parser del GLB real y fuera de juego), validación de datos, integración estática, JUnit, build Android debug, verificación de APK y biblioteca ARM64.
+- Artefacto: ID `15337226965`, 3,816,386 bytes, expira 2026-12-14.
+- APK: 4,543,360 bytes; SHA-256 `92db8a948e9560987949d0ab9871fd1a10166f2a9ea4cbb517aa638042275b44`.
+- Contiene `assets/players/nova_humanoid.glb` (498,212 bytes) y `lib/arm64-v8a/libfutbolnova.so` (941,936 bytes).
+
+**Pendiente:** instalarla y jugar un amistoso completo en teléfono ARM64. Este build no certifica todavía rendimiento/estabilidad en dispositivo ni finalización de todas las reglas y animaciones avanzadas. Esta rama Cumba35 sigue siendo espejo documental; el código Android nativo canónico permanece en Nova-Nexus-C35.
